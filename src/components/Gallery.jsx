@@ -1,15 +1,13 @@
 import { useState, useEffect } from 'react';
-import nissanGtr from '../assets/Nissan-GTR.jpg'
-import engineGtr from '../assets/GTR-Engine.jpg'
-import aeroGtr from '../assets/GTR-Aero.jpg'
+import nissanGtr from '../assets/gtrolive2.jpg'
+import gtrSeats from '../assets/gtr-seats.jpg'
+import gtrSteer from '../assets/gtr-steer.jpg'
+import gtrWheel from '../assets/gtr-wheel.jpg'
 
 export default function Gallery() {
     const [selectedImage, setSelectedImage] = useState(null);
-    // useState berfungsi untuk menyimpan, bisa berupa form, gambar dan lainnya. Disini dipakai untuk menyimpan gambar untuk ditampilkan nanti, 
-    // (null) artinya tertutup atau nonaktif jika tidak dipencet
 
     useEffect(() => {
-        // Jika modal tidak terbuka, tidak perlu pasang event listener
         if (!selectedImage) return;
 
         function handleKeyDown(event) {
@@ -20,7 +18,6 @@ export default function Gallery() {
 
         document.addEventListener('keydown', handleKeyDown);
 
-        // Cleanup function: menghapus listener saat modal ditutup
         return () => {
             document.removeEventListener('keydown', handleKeyDown);
         };
@@ -28,40 +25,54 @@ export default function Gallery() {
 
     return (
 
-        <section id="gallery" className="bg-white py-20 px-[5%]">
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-neutral-900 mb-12">
-                Gallery
-            </h2>
+        <section id="gallery" className="bg-neutral-700 py-20 px-[5%]">
+             <div className="max-w-6xl mx-auto mb-12">
+                <h2 className="font-serif text-3xl md:text-4xl font-bold italic text-neutral-200 tracking-tight">
+                    Gallery
+                </h2>
+                <div className="w-16 h-1 bg-red-600 mt-4"></div>
+            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                <div className="overflow-hidden rounded-lg shadow-md">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                {/* 1 foto landscape, melebar penuh 3 kolom */}
+                <div className="sm:col-span-3 overflow-hidden rounded-lg shadow-md">
                     <img
                         src={nissanGtr}
                         alt="Nissan GT-R"
                         onClick={() => setSelectedImage(nissanGtr)}
-                        className="w-full h-60 object-cover hover:scale-105 transition-transform duration-300 cursor-pointer"
+                        className="w-full h-80 md:h-[28rem] object-cover hover:scale-105 transition-transform duration-300 cursor-pointer"
                     />
                 </div>
+
+                {/* 3 foto portrait, masing-masing 1 kolom */}
                 <div className="overflow-hidden rounded-lg shadow-md">
                     <img
-                        src={engineGtr}
+                        src={gtrSteer}
                         alt="GT-R Engine"
-                        onClick={() => setSelectedImage(engineGtr)}
-                        className="w-full h-60 object-cover hover:scale-105 transition-transform duration-300 cursor-pointer"
+                        onClick={() => setSelectedImage(gtrSteer)}
+                        className="w-full h-80 object-cover hover:scale-105 transition-transform duration-300 cursor-pointer"
                     />
                 </div>
                 <div className="overflow-hidden rounded-lg shadow-md">
                     <img
-                        src={aeroGtr}
+                        src={gtrWheel}
                         alt="GT-R Aerodynamic"
-                        onClick={() => setSelectedImage(aeroGtr)}
-                        className="w-full h-60 object-cover hover:scale-105 transition-transform duration-300 cursor-pointer"
+                        onClick={() => setSelectedImage(gtrWheel)}
+                        className="w-full h-80 object-cover hover:scale-105 transition-transform duration-300 cursor-pointer"
+                    />
+                </div>
+                <div className="overflow-hidden rounded-lg shadow-md">
+                    <img
+                        src={gtrSeats}
+                        alt="Nissan GT-R Detail"
+                        onClick={() => setSelectedImage(gtrSeats)}
+                        className="w-full h-80 object-cover hover:scale-105 transition-transform duration-300 cursor-pointer"
                     />
                 </div>
             </div>
 
             {/* Modal Pop-up hanya dirender jika selectedImage tidak null */}
-            
+
             {selectedImage && (
                 <div
                     onClick={() => setSelectedImage(null)}
